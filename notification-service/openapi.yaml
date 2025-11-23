@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: ecom-notification-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/notifications }]
+paths:
+  /notifications/send:
+    post:
+      summary: Send notification (email/sms/push)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendRequest'
+      responses:
+        '202':
+          description: Accepted
+  /subscriptions/{userId}:
+    post:
+      summary: Subscribe for push notifications
+      parameters:
+        - in: path
+          name: userId
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token: { type: string }
+      responses:
+        '200':
+          description: Subscribed
+components:
+  schemas:
+    SendRequest:
+      type: object
+      required: [type, userId, payload]
+      properties:
+        type: { type: string }
+        userId: { type: integer }
+        payload: { type: object }

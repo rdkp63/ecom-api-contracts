@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: ecom-product-service API
+  version: 1.0.0
+servers:
+  - url: https://api.dev.ecom.local/products
+paths:
+  /products:
+    get:
+      summary: List products (paginated)
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: size
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedProducts'
+    post:
+      summary: Create product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+      responses:
+        '201':
+          description: Created
+  /products/{id}:
+    get:
+      summary: Get product by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    put:
+      summary: Update product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdate'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete product
+      responses:
+        '204':
+          description: Deleted
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        sku: { type: string }
+        images:
+          type: array
+          items: { type: string }
+    ProductCreate:
+      type: object
+      required: [name, price, sku]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        sku: { type: string }
+    ProductUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+    PagedProducts:
+      type: object
+      properties:
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'

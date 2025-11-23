@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: ecom-analytics-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/analytics }]
+paths:
+  /events:
+    post:
+      summary: Ingest analytic event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202':
+          description: Accepted
+  /reports/sales:
+    get:
+      summary: Get sales report
+      parameters:
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: OK

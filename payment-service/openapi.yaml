@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: ecom-payment-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/payments }]
+paths:
+  /payments/initiate:
+    post:
+      summary: Create payment intent (adapter for PayU/Razorpay/custom)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequest'
+      responses:
+        '201':
+          description: Payment created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentIntent'
+  /payments/{paymentId}/capture:
+    post:
+      summary: Capture payment (action)
+      parameters:
+        - in: path
+          name: paymentId
+          schema: { type: string }
+      responses:
+        '200':
+          description: Captured
+  /payments/webhook:
+    post:
+      summary: Payment provider webhook endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Accepted
+components:
+  schemas:
+    PaymentRequest:
+      type: object
+      required: [orderId, amount, currency]
+      properties:
+        orderId: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        returnUrl: { type: string }
+    PaymentIntent:
+      type: object
+      properties:
+        paymentId: { type: string }
+        status: { type: string }
+        providerUrl: { type: string }
+        expiresAt: { type: string }

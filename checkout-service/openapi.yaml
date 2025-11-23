@@ -1,0 +1,44 @@
+openapi: 3.0.3
+info:
+  title: ecom-checkout-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/checkout }]
+paths:
+  /checkout/initiate:
+    post:
+      summary: Initiate checkout (orchestrates saga)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: Checkout initiated
+  /checkout/{checkoutId}/status:
+    get:
+      summary: Get checkout status
+      parameters:
+        - in: path
+          name: checkoutId
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    CheckoutRequest:
+      type: object
+      required: [userId, items]
+      properties:
+        userId: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku: { type: string }
+              qty: { type: integer }
+        shippingAddressId: { type: integer }
+        paymentMethod: { type: string }

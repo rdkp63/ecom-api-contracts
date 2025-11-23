@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: ecom-cart-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/cart }]
+paths:
+  /carts/{userId}:
+    get:
+      summary: Get cart for user
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+  /carts/{userId}/items:
+    post:
+      summary: Add item to cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemRequest'
+      responses:
+        '200':
+          description: Item added
+    delete:
+      summary: Remove item from cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sku: { type: string }
+  /carts/{userId}/merge:
+    post:
+      summary: Merge anonymous cart with user cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                anonCartId: { type: string }
+      responses:
+        '200':
+          description: Merged
+components:
+  schemas:
+    Cart:
+      type: object
+      properties:
+        userId: { type: integer }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        total: { type: number }
+    CartItem:
+      type: object
+      properties:
+        sku: { type: string }
+        qty: { type: integer }
+        price: { type: number }
+    AddItemRequest:
+      type: object
+      required: [sku, qty]
+      properties:
+        sku: { type: string }
+        qty: { type: integer }

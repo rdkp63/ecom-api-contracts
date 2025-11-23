@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: ecom-shipping-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/shipping }]
+paths:
+  /shipments:
+    post:
+      summary: Create shipment with courier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+      responses:
+        '201':
+          description: Shipment created
+  /shipments/{shipmentId}/track:
+    get:
+      summary: Track shipment
+      parameters:
+        - in: path
+          name: shipmentId
+          schema: { type: string }
+      responses:
+        '200':
+          description: Tracking info
+components:
+  schemas:
+    ShipmentRequest:
+      type: object
+      required: [orderId, address]
+      properties:
+        orderId: { type: string }
+        address: { type: object }
+        courier: { type: string }

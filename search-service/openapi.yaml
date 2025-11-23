@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: ecom-search-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/search }]
+paths:
+  /search:
+    get:
+      summary: Search products
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: size
+          schema: { type: integer }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResult'
+components:
+  schemas:
+    SearchResult:
+      type: object
+      properties:
+        total: { type: integer }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductSummary'
+    ProductSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        snippet: { type: string }

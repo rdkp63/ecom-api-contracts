@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: ecom-inventory-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/inventory }]
+paths:
+  /skus/{sku}:
+    get:
+      summary: Get SKU availability
+      parameters:
+        - in: path
+          name: sku
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkuAvailability'
+  /skus/{sku}/reserve:
+    post:
+      summary: Reserve quantity for SKU (action)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity: { type: integer }
+                correlationId: { type: string }
+      responses:
+        '200':
+          description: Reserved
+  /skus/{sku}/release:
+    post:
+      summary: Release reserved quantity (action)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity: { type: integer }
+                correlationId: { type: string }
+      responses:
+        '200':
+          description: Released
+components:
+  schemas:
+    SkuAvailability:
+      type: object
+      properties:
+        sku: { type: string }
+        available: { type: integer }
+        reserved: { type: integer }

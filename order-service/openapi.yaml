@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: ecom-order-service API
+  version: 1.0.0
+servers: [{ url: https://api.dev.ecom.local/orders }]
+paths:
+  /orders:
+    post:
+      summary: Create order (usually from checkout event)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreate'
+      responses:
+        '201':
+          description: Order created
+  /orders/{orderId}:
+    get:
+      summary: Get order by id
+      parameters:
+        - in: path
+          name: orderId
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Update or take action - e.g., cancel
+  /orders/{orderId}/cancel:
+    post:
+      summary: Cancel order (action)
+      responses:
+        '200':
+          description: Cancelled
+components:
+  schemas:
+    OrderCreate:
+      type: object
+      required: [userId, items, totalAmount]
+      properties:
+        userId: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku: { type: string }
+              qty: { type: integer }
+        totalAmount: { type: number }
